@@ -10,18 +10,18 @@ const workers = [
       {firstname : 'kali' , lastname : 'kila' , email:'laoa90@gmail.com', age : 27, salary: 490000}, 
 ]
 
-// const displayworks = ()=>{
-//     for (let index = 0; index < workers.length; index++) {
-        
-        
-//     }
-// }
+const noRecord = document.getElementById('noRecord')
+const displayworks=(data)=>{
+ display.innerHTML = '';
 
-// const display = document.getElementById('display')
+ if(data.length === 0){
+    noRecord.innerHTML = `<p>No records yet</p>`
+    return;
+ }
 
-const displayworks=()=>{
+  noRecord.innerHTML=''
 
-    workers.map((item, i)=>{
+    data.map((item, i)=>{
        display.innerHTML += ` <tr>
             <th>${i + 1}</th>
             <td>${item.firstname}</td>
@@ -29,43 +29,73 @@ const displayworks=()=>{
             <td>${item.email}</td>
             <td>${item.age}</td>
             <td>${item.salary}</td>
-        </tr>
-       `
-    }
-)
+        </tr>`; }
+);
 }
 
-displayworks()
+displayworks(workers)
 
-const filterworker =()=>{
-    const  lessThanOther = workers.filter((item , i)=>{
-        return item.salary <= 100000
-    }
 
-)
+const filterWorker =()=>{
 
-console.log(lessThanOther);
+const maxSalary = Number(filterBar.value);
 
-}
+    const lessThanOther = workers.filter((item, index) => {
+        return  item.salary <= maxSalary;
+    });
 
-// we can write smarterm like this , because by defailt it returns automatically without writing the return
+    console.log(lessThanOther);
+    displayworks(lessThanOther);
+ }
+filterWorker()
 
-// displayworks()
 
-// const filterworker =()=>{
-//     const  lessThanOther = workers.filter((item , i)=> item.salary <= 100000
+const filterName =()=>{
 
-// )
+const name = searchBar.value;
 
-// console.log(lessThanOther);
+    const myName = workers.filter((item, index) => {
+        return  item.firstname == name;
+    });
 
+    console.log(myName);
+    displayworks(myName);
+ }
+filterName()
+
+
+const filterLastName =()=>{
+
+const name1 = lastName.value;
+
+    const lname = workers.filter((item, index) => {
+        return  item.lastname == name1;
+    });
+
+    console.log(lname);
+    displayworks(lname);
+ }
+filterLastName()
+
+
+// const sumSalary=()=>{
+//     const totalSalary = workers.reduce(((a , i)=>i .salary + a), 0)
+//     console.log(totalSalary);
+//     tsalary.innerHTML = totalSalary
 // }
 
-filterworker()
+// sumSalary()
 
-const sumSalary=()=>{
-    const totalSalary = workers.reduce((    (a , i)=>i .salary + a), 0)
-    console.log(totalSalary);
+
+
+const sortData=()=>{
+    const dummy = ['yale' , 'giver' , 'hen' , 'goat']
+     const dummy2 = [1,7,9,90,6,78]
+    const sorted = dummy.sort()
+    const sortNum= dummy2.sort((a,b)=>b-a)
+    console.log(sorted , sortNum)
+     
+
 }
 
-sumSalary()
+sortData()

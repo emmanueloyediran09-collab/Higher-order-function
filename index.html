@@ -16,6 +16,13 @@
             max-width: 800px;
         }
 
+        #filterdisplay{
+             border-collapse: collapse;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 100px;
+        }
+
         th,
         td {
             border: 1px solid #d5dbe1;
@@ -33,11 +40,12 @@
     </style>
 </head>
 <body>
-    <div></div>
-     <div></div>
-     <div></div>
+    <input type="text" id="lastName" onkeyup="filterLastName()">
+    <input type="text" id="searchBar" onkeyup="filterName()">
+    <input type="number" id="filterBar" onkeyup="filterWorker()">
 
-<table>
+
+<table >
     <thead>
         <tr>
             <th>S/n</th>
@@ -52,10 +60,14 @@
        
     </tbody>
 
-     <tbody id="displayfilter">
-       
-    </tbody>
+     
 </table>
+
+<div id="noRecord"></div>
+<div id="tsalary"></div>
+
+
+
 <script src="script.js"></script>
 </body>
 </html>
